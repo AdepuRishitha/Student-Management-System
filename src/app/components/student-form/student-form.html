@@ -1,0 +1,49 @@
+<h2>Student Registration Form</h2>
+
+<form [formGroup]="studentForm" (ngSubmit)="saveStudent()">
+
+  <div>
+    <label>Full Name:</label>
+    <input type="text" formControlName="fullName">
+
+    @if (studentForm.controls.fullName.touched &&
+         studentForm.controls.fullName.invalid) {
+      <p class="error">Enter at least 2 characters.</p>
+    }
+  </div>
+
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email">
+
+    @if (studentForm.controls.email.touched &&
+         studentForm.controls.email.invalid) {
+      <p class="error">Enter a valid email address.</p>
+    }
+  </div>
+
+  <div>
+    <label>Course:</label>
+    <input type="text" formControlName="course">
+
+    @if (studentForm.controls.course.touched &&
+         studentForm.controls.course.invalid) {
+      <p class="error">Course is required.</p>
+    }
+  </div>
+
+  <div>
+    <label>Age:</label>
+    <input type="number" formControlName="age">
+
+    @if (studentForm.controls.age.touched &&
+         studentForm.controls.age.invalid) {
+      <p class="error">Age must be between 16 and 100.</p>
+    }
+  </div>
+
+  <button type="submit">Save Student</button>
+
+</form>
+
+<p>{{ message }}</p>
